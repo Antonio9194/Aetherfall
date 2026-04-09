@@ -1,0 +1,46 @@
+<div class="container mt-5">
+  <div class="d-flex justify-content-center">
+    <h1><%= @guild.name %>'s Adventurers list</h1>
+  </div>
+  <div>
+    <p class="d-flex gap-2">
+      <%= link_to "Guilds' List", guilds_path, class:"btn btn-outline-dark w-100" %>
+      <%= link_to "Guild Registration", new_guild_adventurer_path(@guild), class:"btn btn-outline-dark w-100" %>
+    </p>
+  </div>
+  <div class="row">
+    <% @adventurers.each do |adventurer| %>
+      <div class="col-md-4">
+        <div class="card mt-3 shadow-lg rounded-5">
+          <div class="card-body p-3">
+            <div class="d-flex justify-content-center gap-5">
+              <p>
+                <strong>Adventurer: </strong>
+                <%= adventurer.name %>
+              </p>
+              <p>
+                <strong>Class: </strong>
+                <%= adventurer.class_type.capitalize %>
+              </p>
+            </div>
+            <p class="d-flex justify-content-center">
+              <strong>Level: </strong>
+              <%= adventurer.level %>
+            </p>
+            <div class="d-flex justify-content-center gap-5">
+              <p>
+                <%= image_tag adventurer.class_img, class:"img-fluid", style:"width: 100px" %>
+              </p>
+            </div>
+            <p class="d-flex gap-2">
+              <%= link_to "Edit", edit_guild_adventurer_path(@guild, adventurer), class: "btn btn-outline-dark w-100" %>
+              <%= link_to "Delete", guild_adventurer_path(@guild, adventurer),
+                data: { turbo_method: :delete },
+                class: "btn btn-outline-dark w-100" %>
+            </p>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>

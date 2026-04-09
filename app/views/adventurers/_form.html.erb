@@ -1,0 +1,9 @@
+<%= simple_form_for [@guild, @adventurer] do |f| %>
+  <%= f.input :name %>
+  <%= f.input :class_type, collection: Adventurer.class_types.keys %>
+  <%= f.input :level %>
+  <p class="d-flex gap-2">
+    <%= f.button :submit, class:"btn btn-outline-dark w-100" %>
+    <%= link_to "Adventurer's List", guild_path(@guild), class:"btn btn-outline-dark w-100" %>
+  </p>
+<% end %>
