@@ -1,0 +1,9 @@
+<%= simple_form_for [@shop, @gear] do |f| %>
+  <%= f.input :name %>
+  <%= f.input :gear_type, collection: Gear.gear_types.keys %>
+  <%= f.input :rarity, collection: Gear.rarities.keys %>
+  <p class="d-flex gap-2">
+    <%= f.button :submit, class: "btn btn-outline-dark w-100" %>
+    <%= link_to "Armory",  shop_path(@shop), class: "btn btn-outline-dark w-100" %>
+  </p>
+<% end %>

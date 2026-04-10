@@ -21,10 +21,25 @@ class Gear < ApplicationRecord
 
    def price
      case rarity
-     when "common" then "100"
-     when "rare" then "300"
-     when "epic" then "700"
-     when "legendary" then "1500"
+     when "common" then 100
+     when "rare" then 300
+     when "epic" then 700
+     when "legendary" then 1500
      end
+   end
+
+   def gear_icon
+    case gear_type
+    when "helm" then "helmet.png"
+    when "cape" then "cape.png"
+    when "gloves" then "gloves.png"
+    when "armor" then "armor.png"
+    when "boots" then "boots.png"
+    when "sword" then "sword.png"
+    when "daggers" then "daggers.png"
+    when "shield" then "shield.png"
+    when "staff" then "staff.png"
+    when "wand" then "wand.png"
+    end
    end
 end

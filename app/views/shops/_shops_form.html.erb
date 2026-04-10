@@ -1,0 +1,7 @@
+<%= simple_form_for @shop do |f| %>
+  <%= f.input :name %>
+  <p class="d-flex gap-2">
+    <%= f.button :submit, class:"btn btn-outline-dark w-100" %>
+    <%= link_to "Aetherfall", root_path, class: "btn btn-outline-dark w-100" %>
+  </p>
+<% end %>

@@ -5,6 +5,10 @@ class ShopsController < ApplicationController
   def show
     @shop = Shop.find(params[:id])
     @gears = @shop.gears
+
+    if params[:rarity].present?
+      @gears = @gears.where(rarity: params[:rarity])
+    end
   end
 
   def new

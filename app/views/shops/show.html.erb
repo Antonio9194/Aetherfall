@@ -1,2 +1,53 @@
-<h1>Shops#show</h1>
-<p>Find me in app/views/shops/show.html.erb</p>
+<div class="container mt-5">
+  <div class="d-flex justify-content-center">
+    <h1><%= @shop.name %>'s Gear</h1>
+  </div>
+  <p class="d-flex justify-content-center mt-4 gap-2">
+    <%= link_to "Aetherfall", root_path, class:"btn btn-outline-dark" %>
+  </p>
+  <p class="d-flex justify-content-center mt-4 gap-2">
+    <%= link_to "Add new gear", new_shop_gear_path(@shop), class: "btn btn-outline-dark"%>
+  </p>
+  <p class="d-flex gap-4 justify-content-center mt-4">
+    <%= link_to "All", shop_path(@shop), class: "btn btn-outline-dark" %>
+    <%= link_to "Common", shop_path(@shop, rarity: "common"), class: "btn btn-outline-dark" %>
+    <%= link_to "Rare", shop_path(@shop, rarity: "rare"), class: "btn btn-outline-dark" %>
+    <%= link_to "Epic", shop_path(@shop, rarity: "epic"), class: "btn btn-outline-dark" %>
+    <%= link_to "Legendary", shop_path(@shop, rarity: "legendary"), class: "btn btn-outline-dark" %>
+  </p>
+  <div class="row">
+    <% @gears.each do |gear| %>
+      <div class="col-md-4">
+        <div class="card shadow-lg rounded-5 border-2 mb-5 mt-5">
+          <div class="card-body">
+            <div class="d-flex justify-content-center gap-5">
+              <p>
+                <%= gear.name %>
+              </p>
+              <p>
+                <strong><%= gear.price %> Coins</strong>
+              </p>
+            </div>
+            <div class="d-flex justify-content-center gap-5">
+              <p>
+                <%= gear.rarity.capitalize %>
+              </p>
+              <p>
+                <%= gear.gear_type.capitalize %>
+              </p>
+            </div>
+            <div class="d-flex justify-content-center">
+              <p>
+                <%= image_tag gear.gear_icon, class: "img-fluid", style: "width: 80px" %>
+              </p>
+            </div>
+            <p class="d-flex gap-2">
+              <%= link_to "Edit", edit_shop_gear_path(@shop, gear), class: "btn btn-outline-dark w-100" %>
+              <%= link_to "Delete", shop_gear_path(@shop, gear), data: {turbo_method: :delete}, class:"btn btn-outline-dark w-100" %>
+            </p>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>
