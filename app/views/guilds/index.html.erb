@@ -1,47 +1,13 @@
 <div class="container mt-5">
   <div class="d-flex justify-content-center">
-    <h1>The Realm's Guilds</h1>
+    <h1>The Realm of Aetherfall</h1>
   </div>
-  <p class="d-flex justify-content-center mt-3">
-    <%= link_to "Add Guild", new_guild_path, class: "btn btn-outline-dark" %>
+  <p class="d-flex justify-content-center mt-5 mb-5 gap-2">
+    <%= link_to "Register your Guild", new_guild_path, class: "btn btn-outline-dark" %>
+    <%= link_to "Register your Shop", new_shop_path, class: "btn btn-outline-dark" %>
   </p>
   <div class="row">
-    <% @guilds.each do |guild| %>
-      <div class="col-md-4">
-        <div class="card shadow-lg rounded-5">
-          <div class="card-body p-4">
-            <div class="d-flex justify-content-center gap-5">
-              <div class="d-flex flex-column">
-                <p>
-                  <strong>Guild: </strong>
-                  <%= guild.name %>
-                </p>
-                <p>
-                  <strong>Realm: </strong>
-                  <%= guild.realm %>
-                </p>
-              </div>
-              <div class="d-flex flex-column">
-                <p>
-                  <i class="bi bi-moon-fill"></i>
-                </p>
-                <p>
-                  <i class="bi bi-shield-fill"></i>
-                </p>
-              </div>
-            </div>
-            <p class="d-flex justify-content-center">
-              <%= link_to guild_path(guild) do %>
-                <%= image_tag "door.png", class:"img-fluid", style:"width: 250px" %>
-              <% end %>
-            </p>
-            <p class="d-flex gap-2">
-              <%= link_to "Edit", edit_guild_path(guild), class:"btn btn-outline-dark w-100" %>
-              <%= link_to "Delete", guild_path(guild), class:"btn btn-outline-dark w-100" %>
-            </p>
-          </div>
-        </div>
-      </div>
-    <% end %>
+    <%= render "guilds" %>
+    <%= render "stores" %>
   </div>
 </div>

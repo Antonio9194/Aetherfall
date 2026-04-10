@@ -1,0 +1,37 @@
+<div class="col-md-4">
+  <% @guilds.each do |guild| %>
+    <div class="card shadow-lg rounded-5">
+      <div class="card-body p-4">
+        <div class="d-flex justify-content-center gap-5">
+          <div class="d-flex flex-column">
+            <p>
+              <strong>Guild: </strong>
+              <%= guild.name %>
+            </p>
+            <p>
+              <strong>Realm: </strong>
+              <%= guild.realm %>
+            </p>
+          </div>
+          <div class="d-flex flex-column">
+            <p>
+              <i class="bi bi-moon-fill"></i>
+            </p>
+            <p>
+              <i class="bi bi-shield-fill"></i>
+            </p>
+          </div>
+        </div>
+        <p class="d-flex justify-content-center">
+          <%= link_to guild_path(guild) do %>
+            <%= image_tag "door.png", class:"img-fluid", style:"width: 250px" %>
+          <% end %>
+        </p>
+        <p class="d-flex gap-2">
+          <%= link_to "Edit", edit_guild_path(guild), class:"btn btn-outline-dark w-100" %>
+          <%= link_to "Delete", guild_path(guild), data:{ turbo_method: :delete }, class:"btn btn-outline-dark w-100" %>
+        </p>
+      </div>
+    </div>
+  <% end %>
+</div>

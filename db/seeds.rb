@@ -1,5 +1,10 @@
 Adventurer.destroy_all
 Guild.destroy_all
+Shop.destroy_all
+
+shop = Shop.create!(
+  name: "Astryx Armory"
+)
 
 guild = Guild.create!(
   name: "Shadow Legion",

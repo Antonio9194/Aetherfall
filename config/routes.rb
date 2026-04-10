@@ -1,10 +1,15 @@
 Rails.application.routes.draw do
-  get "adventurers/index"
-  get "adventurers/show"
-  get "adventurers/new"
-  get "adventurers/edit"
+  get "shops/index"
+  get "shops/show"
+  get "shops/new"
+  get "shops/edit"
   resources :guilds do
     resources :adventurers
   end
+
+  resources :shops do
+    resources :gears
+  end
+
   root "guilds#index"
 end

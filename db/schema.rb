@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_04_09_004739) do
+ActiveRecord::Schema[8.1].define(version: 2026_04_09_074803) do
   create_table "adventurers", force: :cascade do |t|
     t.integer "class_type"
     t.datetime "created_at", null: false
@@ -21,6 +21,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_04_09_004739) do
     t.index ["guild_id"], name: "index_adventurers_on_guild_id"
   end
 
+  create_table "gears", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.integer "gear_type"
+    t.string "name"
+    t.integer "rarity"
+    t.integer "shop_id", null: false
+    t.datetime "updated_at", null: false
+    t.index ["shop_id"], name: "index_gears_on_shop_id"
+  end
+
   create_table "guilds", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "name"
@@ -28,5 +38,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_04_09_004739) do
     t.datetime "updated_at", null: false
   end
 
+  create_table "shops", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.string "name"
+    t.datetime "updated_at", null: false
+  end
+
   add_foreign_key "adventurers", "guilds"
+  add_foreign_key "gears", "shops"
 end

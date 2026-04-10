@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  name: MyString
+  gear_type: 1
+  rarity: 1
+  shop: one
+
+two:
+  name: MyString
+  gear_type: 1
+  rarity: 1
+  shop: two
