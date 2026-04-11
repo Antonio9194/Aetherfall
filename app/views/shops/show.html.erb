@@ -8,13 +8,8 @@
   <p class="d-flex justify-content-center mt-4 gap-2">
     <%= link_to "Add new gear", new_shop_gear_path(@shop), class: "btn btn-outline-dark"%>
   </p>
-  <p class="d-flex gap-4 justify-content-center mt-4">
-    <%= link_to "All", shop_path(@shop), class: "btn btn-outline-dark" %>
-    <%= link_to "Common", shop_path(@shop, rarity: "common"), class: "btn btn-outline-dark" %>
-    <%= link_to "Rare", shop_path(@shop, rarity: "rare"), class: "btn btn-outline-dark" %>
-    <%= link_to "Epic", shop_path(@shop, rarity: "epic"), class: "btn btn-outline-dark" %>
-    <%= link_to "Legendary", shop_path(@shop, rarity: "legendary"), class: "btn btn-outline-dark" %>
-  </p>
+  <%= render "rarity_filter" %>
+  <%= render "gear_type_filter" %>
   <div class="row">
     <% @gears.each do |gear| %>
       <div class="col-md-4">

@@ -68,3 +68,8 @@ a:hover {
 i {
   color: #cfcfe6 !important;
 }
+
+.btn {
+  min-width: 120px;
+  text-align: center;
+}

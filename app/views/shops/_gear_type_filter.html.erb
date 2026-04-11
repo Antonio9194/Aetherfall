@@ -1,0 +1,15 @@
+<p class="d-flex justify-content-center mt-4">
+  <%= link_to "All Gear", shop_path(@shop, params.permit(:rarity)), class:"btn btn-outline-dark" %>
+</p>
+<p class="d-flex gap-4 justify-content-center mt-4">
+  <%= link_to "Helmets", shop_path(@shop, params.permit(:rarity).merge(gear_type: "helm")), class:"btn btn-outline-dark w-100" %>
+  <%= link_to "Cape", shop_path(@shop, params.permit(:rarity).merge(gear_type: "cape")), class:"btn btn-outline-dark w-100" %>
+  <%= link_to "Gloves", shop_path(@shop, params.permit(:rarity).merge(gear_type: "gloves")), class:"btn btn-outline-dark w-100" %>
+  <%= link_to "Armor", shop_path(@shop, params.permit(:rarity).merge(gear_type: "armor")), class:"btn btn-outline-dark w-100" %>
+  <%= link_to "Boots", shop_path(@shop, params.permit(:rarity).merge(gear_type: "boots")), class:"btn btn-outline-dark w-100" %>
+  <%= link_to "Sword", shop_path(@shop, params.permit(:rarity).merge(gear_type: "sword")), class:"btn btn-outline-dark w-100" %>
+  <%= link_to "Daggers", shop_path(@shop, params.permit(:rarity).merge(gear_type: "daggers")), class:"btn btn-outline-dark w-100" %>
+  <%= link_to "Shield", shop_path(@shop, params.permit(:rarity).merge(gear_type: "shield")), class:"btn btn-outline-dark w-100" %>
+  <%= link_to "Staff", shop_path(@shop, params.permit(:rarity).merge(gear_type: "staff")), class:"btn btn-outline-dark w-100" %>
+  <%= link_to "Wand", shop_path(@shop, params.permit(:rarity).merge(gear_type: "wand")), class:"btn btn-outline-dark w-100" %>
+</p>

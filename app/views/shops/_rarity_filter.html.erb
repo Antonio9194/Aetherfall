@@ -1,0 +1,9 @@
+  <p class="d-flex justify-content-center mt-4">
+    <%= link_to "All Rarities", shop_path(@shop, params.permit(:gear_type)), class: "btn btn-outline-dark" %>
+  </p>
+  <p class="d-flex gap-4 justify-content-center mt-4">
+    <%= link_to "Common", shop_path(@shop, params.permit(:gear_type).merge(rarity: "common")), class: "btn btn-outline-dark" %>
+    <%= link_to "Rare", shop_path(@shop, params.permit(:gear_type).merge(rarity: "rare")), class: "btn btn-outline-dark" %>
+    <%= link_to "Epic", shop_path(@shop, params.permit(:gear_type).merge(rarity: "epic")), class: "btn btn-outline-dark" %>
+    <%= link_to "Legendary", shop_path(@shop, params.permit(:gear_type).merge(rarity: "legendary")), class: "btn btn-outline-dark" %>
+  </p>

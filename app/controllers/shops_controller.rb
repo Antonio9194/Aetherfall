@@ -6,9 +6,8 @@ class ShopsController < ApplicationController
     @shop = Shop.find(params[:id])
     @gears = @shop.gears
 
-    if params[:rarity].present?
-      @gears = @gears.where(rarity: params[:rarity])
-    end
+    @gears = @gears.where(rarity: params[:rarity]) if params[:rarity].present?
+    @gears = @gears.where(gear_type: params[:gear_type]) if params[:gear_type].present?
   end
 
   def new
