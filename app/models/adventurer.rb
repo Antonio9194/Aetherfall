@@ -1,5 +1,9 @@
 class Adventurer < ApplicationRecord
   belongs_to :guild
+  belongs_to :user
+
+  has_many :inventory_items
+  has_many :gears, through: :inventory_items
 
   enum :class_type, { warrior: 0, spellcaster: 1, assassin: 2 }
 

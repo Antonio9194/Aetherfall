@@ -1,15 +1,23 @@
-Adventurer.destroy_all
 Gear.destroy_all
-Guild.destroy_all
+Adventurer.destroy_all
 Shop.destroy_all
+Guild.destroy_all
+User.destroy_all
 
-shop = Shop.create!(
-  name: "Astryx Armory"
+user = User.create!(
+  email: "anto.vinciguerra@hotmail.com",
+  password: "admin123",
+  role: :admin
 )
 
 guild = Guild.create!(
   name: "Shadow Legion",
-  realm: "Eldoria" # keeping your column name as-is
+  realm: "Eldoria"
+)
+
+shop = Shop.create!(
+  name: "Astryx Armory",
+  user: user
 )
 
 names = [
@@ -22,7 +30,8 @@ names = [
     name: "#{names.sample}#{rand(1..100)}",
     level: rand(1..100),
     class_type: [ :warrior, :spellcaster, :assassin ].sample,
-    guild: guild
+    guild: guild,
+    user: user
   )
 end
 
