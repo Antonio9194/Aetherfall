@@ -1,6 +1,9 @@
 class Gear < ApplicationRecord
   belongs_to :shop
 
+  has_many :inventory_items
+  has_many :adventurers, through: :inventory_items
+
   enum :gear_type, {
     helm: 0,
     cape: 1,
